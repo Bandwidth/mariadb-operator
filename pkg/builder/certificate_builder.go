@@ -98,6 +98,14 @@ func (b *Builder) BuildCertificate(certOpts ...CertOpt) (*certmanagerv1.Certific
 		return nil, fmt.Errorf("error getting renewal duration: %v", err)
 	}
 
+	var commonName string
+	if len(opts.DNSNames) > 3 {
+		// Use short name for server certificates to not exceed the 64 bytes as defined in RFC 5280
+		commonName = opts.DNSNames[3]
+	} else {
+		commonName = opts.DNSNames[0]
+	}
+
 	cert := &certmanagerv1.Certificate{
 		ObjectMeta: metav1.ObjectMeta{
 			Name:      opts.Key.Name,
@@ -108,7 +116,7 @@ func (b *Builder) BuildCertificate(certOpts ...CertOpt) (*certmanagerv1.Certific
 			RenewBefore: &metav1.Duration{Duration: *renewBefore},
 			DNSNames:    opts.DNSNames,
 			IPAddresses: opts.IPAddresses,
-			CommonName:  opts.DNSNames[0],
+			CommonName:  commonName,
 			Usages:      opts.Usages,
 			IssuerRef:   *opts.IssuerRef,
 			IsCA:        false,

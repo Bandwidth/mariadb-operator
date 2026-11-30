@@ -78,7 +78,11 @@ func WithCert(shouldIssue bool, secretKey types.NamespacedName, dnsNames []strin
 	return func(o *CertReconcilerOpts) {
 		o.shouldIssueCert = shouldIssue
 		o.certSecretKey = secretKey
-		if len(dnsNames) > 0 {
+		if len(dnsNames) > 3 {
+			// Use short name for server certificates to not exceed the 64 bytes as defined in RFC 5280
+			o.certCommonName = dnsNames[3]
+		} else if len(dnsNames) > 0 {
+			// Keep using position 0 for client certificates
 			o.certCommonName = dnsNames[0]
 		}
 		o.certDNSNames = dnsNames
