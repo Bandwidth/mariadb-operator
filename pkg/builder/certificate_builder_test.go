@@ -151,6 +151,15 @@ func TestBuildCertificateIPAddresses(t *testing.T) {
 			wantDNSNames: []string{"example.com"},
 			wantIPs:      []string{"192.168.117.19"},
 		},
+		{
+			name: "mdb server cert",
+			certOpts: []CertOpt{
+				WithDNSnames([]string{"example.namespace.svc.cluster.local", "example.namespace.svc", "example.namespace", "example"}),
+				WithIPAddresses(nil),
+			},
+			wantDNSNames: []string{"example.namespace.svc.cluster.local", "example.namespace.svc", "example.namespace", "example"},
+			wantIPs:      nil,
+		},
 	}
 
 	for _, tt := range tests {
@@ -165,8 +174,14 @@ func TestBuildCertificateIPAddresses(t *testing.T) {
 			if !reflect.DeepEqual(cert.Spec.IPAddresses, tt.wantIPs) {
 				t.Errorf("unexpected IP addresses, got: %v, want: %v", cert.Spec.IPAddresses, tt.wantIPs)
 			}
-			if cert.Spec.CommonName != tt.wantDNSNames[0] {
-				t.Errorf("unexpected common name, got: %v, want: %v", cert.Spec.CommonName, tt.wantDNSNames[0])
+			if len(tt.wantDNSNames) > 3 {
+				if cert.Spec.CommonName != tt.wantDNSNames[3] {
+					t.Errorf("unexpected common name, got: %v, want: %v", cert.Spec.CommonName, tt.wantDNSNames[3])
+				}
+			} else if len(tt.wantDNSNames) > 0 {
+				if cert.Spec.CommonName != tt.wantDNSNames[0] {
+					t.Errorf("unexpected common name, got: %v, want: %v", cert.Spec.CommonName, tt.wantDNSNames[0])
+				}
 			}
 		})
 	}
