@@ -3,6 +3,29 @@ entries:
   mariadb-cluster:
   - apiVersion: v2
     appVersion: 0.0.0
+    created: "2026-12-07T15:44:17.707547008Z"
+    description: Create MariaDB cluster managed by mariadb-operator
+    digest: 340a13c04c1eddc3214fee685fe616fd116d885cf6a94cc7a5486a9865ff0e90
+    home: https://github.com/mariadb-operator/mariadb-operator
+    icon: https://mariadb-operator.github.io/mariadb-operator/assets/mariadb_profile.svg
+    keywords:
+    - mariadb
+    - mysql
+    - operator
+    - mariadb-operator
+    - database
+    - maxscale
+    kubeVersion: '>=1.26.0-0'
+    maintainers:
+    - email: martin.montes@mariadb.com
+      name: mmontes11
+    name: mariadb-cluster
+    type: application
+    urls:
+    - mariadb-cluster-26.10.2-bandwidth.3.tgz
+    version: 26.10.2-bandwidth.3
+  - apiVersion: v2
+    appVersion: 0.0.0
     created: "2026-11-10T13:51:13.348117555Z"
     description: Create MariaDB cluster managed by mariadb-operator
     digest: 83a7615735da731d9a14b26f470acbf930103b957c4b20bfd8d8dd11a44864e1
@@ -485,6 +508,34 @@ entries:
     - mariadb-cluster-25.08.0.tgz
     version: 25.08.0
   mariadb-operator:
+  - apiVersion: v2
+    appVersion: 26.10.2-bandwidth.3
+    created: "2026-12-07T15:44:17.959960542Z"
+    dependencies:
+    - condition: crds.enabled
+      name: mariadb-operator-crds
+      repository: file://../mariadb-operator-crds
+      version: 26.10.2-bandwidth.3
+    description: Run and operate MariaDB in a cloud native way
+    digest: cae56ce74e2e48c092aeaf8bf709a4bc5b94eff01121c0426202d3cfef46579a
+    home: https://github.com/mariadb-operator/mariadb-operator
+    icon: https://mariadb-operator.github.io/mariadb-operator/assets/mariadb_profile.svg
+    keywords:
+    - mariadb
+    - mysql
+    - operator
+    - mariadb-operator
+    - database
+    - maxscale
+    kubeVersion: '>=1.26.0-0'
+    maintainers:
+    - email: martin.montes@mariadb.com
+      name: mmontes11
+    name: mariadb-operator
+    type: application
+    urls:
+    - mariadb-operator-26.10.2-bandwidth.3.tgz
+    version: 26.10.2-bandwidth.3
   - apiVersion: v2
     appVersion: 26.10.2-bandwidth.2
     created: "2026-11-10T13:51:13.5306792Z"
@@ -2312,6 +2363,29 @@ entries:
   mariadb-operator-crds:
   - apiVersion: v2
     appVersion: 0.0.0
+    created: "2026-12-07T15:44:18.155566939Z"
+    description: mariadb-operator CRDs
+    digest: 0ddc0a2a979d6fb2b301c7aec91265c0f2b304bdfda46d6e692d944b0cce9feb
+    home: https://github.com/mariadb-operator/mariadb-operator
+    icon: https://mariadb-operator.github.io/mariadb-operator/assets/mariadb_profile.svg
+    keywords:
+    - mariadb
+    - mysql
+    - operator
+    - mariadb-operator
+    - database
+    - maxscale
+    kubeVersion: '>=1.26.0-0'
+    maintainers:
+    - email: martin.montes@mariadb.com
+      name: mmontes11
+    name: mariadb-operator-crds
+    type: application
+    urls:
+    - mariadb-operator-crds-26.10.2-bandwidth.3.tgz
+    version: 26.10.2-bandwidth.3
+  - apiVersion: v2
+    appVersion: 0.0.0
     created: "2026-11-10T13:51:13.706915076Z"
     description: mariadb-operator CRDs
     digest: 573f96e6094fe0f8da2fd991dfc663e92367fa7129a367f279098014ffaa7af5
@@ -3081,4 +3155,4 @@ entries:
     urls:
     - https://helm.mariadb.com/mariadb-operator/releases/download/mariadb-operator-crds-0.0.32/mariadb-operator-crds-0.0.32.tgz
     version: 0.0.32
-generated: "2026-11-10T13:51:13.707577568Z"
+generated: "2026-12-07T15:44:18.15631425Z"
